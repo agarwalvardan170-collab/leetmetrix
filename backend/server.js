@@ -21,7 +21,7 @@ app.use(express.json());
       
     }catch(error){
         console.log("Error for connecting database",error.message);
-        res.send(500).json({
+        res.status(500).json({
             error:"Database connection failed"
         })
     }
