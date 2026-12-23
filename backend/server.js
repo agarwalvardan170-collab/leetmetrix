@@ -41,6 +41,11 @@ try{
   // 2 - step graph ql query
   const query = `query userSessionProgress($username: String!) {
                 matchedUser(username: $username) {
+                 username
+                    profile {
+                       userAvatar
+                       realName
+                     }
                     submitStats {
                         acSubmissionNum {
                             difficulty
@@ -113,11 +118,25 @@ console.log("Response Body:", responseText.slice(0, 500));
             });
         }
 
+        const user = data.data.matchedUser;
+        const stats = user.submitStats.acSubmissionNum;
+
+        const total = stats.find(item=>item.difficulty === "All");
+        const easy = stats.find(item => item.difficulty === "Easy");
+        const medium = stats.find(item => item.difficulty === "Medium");
+        const hard = stats.find(item => item.difficulty === "Hard");
+
         // Step 8: Frontend ko data return karo
         // Step 8: Database mein username save karo
 await pool.query(
-    "INSERT INTO search_username(name) VALUES ($1)",
-    [username]
+    "INSERT INTO search_history(USERNAME,TOTAL_QUESTION,EASY_QUESTION,MEDIUM_QUESTION,HARD_QUESTION,TOTAL_SUBMISSION) VALUES ($1,$2,$3,$4,$5,$6)",
+    [username,
+        total.count,
+        easy.count,
+        medium.count,
+        hard.count,
+        total.submissions
+    ]
 );
 // Step 9: Frontend ko response bhejo
 res.json(data);

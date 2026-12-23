@@ -68,6 +68,15 @@ p{
     flex-direction: column;
     color:black;
 }
+#profile{
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+}
+img{
+    border-radius: 10%;
+
+}
 .easy-progress{
     background: conic-gradient(
         green var(--progress-degree, 0%),

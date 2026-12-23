@@ -4,9 +4,10 @@ document.addEventListener("DOMContentLoaded", function () {
     const searchbutton = document.querySelector(".search-button");
     const userinput = document.querySelector(".user-input");
     const statsContainer = document.querySelector(".stats-container");
-
+    const profile = document.querySelector("#profile");
     const circle = document.querySelector(".circle");
-
+     const user = document.querySelector("#username");
+      const img = document.querySelector("#image");
 
     const easyProgressCircle = document.querySelector(".easy-progress");
     const mediumProgressCircle = document.querySelector(".medium-progress");
@@ -35,18 +36,19 @@ document.addEventListener("DOMContentLoaded", function () {
 
         return true;
     }
-
+  img.style.display = "none";
     // 2. Fetch Details From Backend
     async function fetchdetails(username) {
 
         try {
-
+            
             searchbutton.innerHTML = "Searching...";
             searchbutton.disabled = true;
 
             const response = await fetch(
-                "https://leetmetrix.onrender.com/api/leetcode",
-                {
+                "https://leetmetrix.onrender.com/api/leetcode"
+                ,
+               {
                     method: "POST",
                     headers: {
                         "Content-Type": "application/json"
@@ -60,14 +62,21 @@ document.addEventListener("DOMContentLoaded", function () {
             const data = await response.json();
 
             if (!response.ok) {
-                throw new Error(data.error || "Failed to fetch details");
+                statsContainer.innerText="username not found please provide valid username of leetcode";
+                statsContainer.style.color = 'red';
             }
 
             // if (!data.data || !data.data.matchedUser) {
             //     throw new Error("Username not found");
             // }
-
+  
             console.log("Fetched Data:", data);
+            img.style.display = "block";
+            user.innerText =data.data.matchedUser.username;
+            user.style.color = "White";
+            img.src = data.data.matchedUser.profile.userAvatar;
+            img.width=150;
+            img.height = 150;
             const full_data =data.data.matchedUser.submitStats.acSubmissionNum;
             const easy_problem = full_data[1];
             const medium_problem = full_data[2];
@@ -120,6 +129,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
             statsContainer.innerHTML =
                 `<p>${error.message}</p>`;
+            statsContainer.style.color = "red";
 
         }
 
