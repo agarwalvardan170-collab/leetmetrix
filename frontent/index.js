@@ -45,7 +45,7 @@ document.addEventListener("DOMContentLoaded", function () {
             searchbutton.disabled = true;
 
             const response = await fetch(
-                "http://localhost:3000/api/leetcode",
+                "https://leetmetrix.onrender.com/api/leetcode",
                 {
                     method: "POST",
                     headers: {
